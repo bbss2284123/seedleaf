@@ -1,0 +1,56 @@
+strategy:
+  coin1: "BTC"                # 첫 번째 코인
+  coin2: "ETH"                # 두 번째 코인
+  leverage: 20                # 레버리지 배수
+  trading_margin: 1000        # 1회 진입 금액 ($)
+  trading_limit_count: 20     # 최대 DCA 횟수
+  entry_trigger_percent: 0.5  # DCA 추가 진입 조건 (%)
+  close_trigger_percent: 3.0  # 익절 (%)
+  stop_loss_percent: 5.0      # 손절 (%)
+  min_momentum_diff: 4.0      # 모멘텀 차이 최소값
+  scan_interval: 60           # 스캔 간격 (초, MomentumPairTrader에서 랜덤 지터 적용됨)
+
+  # 아래는 MomentumPairTrader 전용 선택 항목 (안 채우면 코드 기본값 사용).
+  # candle_interval: "1m"
+  # candle_limit: 250
+  # scan_interval_jitter_ratio: 0.2          # scan_interval을 ±20% 범위로 흔듦
+  # manage_interval: 5.0                     # 포지션 보유 중 익절/손절/반전 체크 간격(초)
+  # min_hold_seconds: 120.0                  # 진입 직후 이 시간 동안은 모멘텀 약화/반전 청산을 보류
+  #                                           # (너무 빨리 팔면 수수료도 못 벌고 왕복만 하게 됨)
+  # dca_delay_range_seconds: [5.0, 30.0]     # DCA 추가 진입 시 랜덤 대기(초)
+  # order_jitter_range_seconds: [0.1, 1.0]   # 주문 직전 랜덤 미세 지연(초)
+
+scaling:
+  enabled: true
+  reference_equity: 20000     # 기준 자본 ($)
+  allocation_ratio: 0.8       # 잔고 중 사용 비율
+  max_risk_ratio: 0.5         # 최대 위험 비율
+
+exchanges:
+  # run_momentum_pair.py는 Pacifica 전용이다 - 다른 거래소는 캔들(get_candles)을
+  # 지원하지 않아서 enabled: true로 켜면 재시작 루프를 돌며 계속 실패한다.
+  pacifica:
+    enabled: true
+    fee_percent: 0.05  # 편도 예상 수수료율(%). Pacifica 실제 수수료로 꼭 교체할 것
+    keys:
+      public_key: "지갑 공개키"
+      agent_public_key: "에이전트 지갑 공개키"
+      agent_private_key: "에이전트 지갑 개인키"
+  hyperliquid:
+    enabled: false
+    fee_percent: 0.035  # 편도 예상 수수료율(%). 거래소 실제 수수료로 꼭 교체할 것
+    keys:
+      wallet_address: "0x..."
+      wallet_private_key: "0x..."
+  standx:
+    enabled: false
+    fee_percent: 0.1
+    keys:
+      wallet_address: "0x..."
+      evm_private_key: "0x..."
+  # ... 거래소별로 추가
+
+telegram:
+  enabled: true
+  bot_token: "봇토큰"
+  chat_id: "채팅ID"

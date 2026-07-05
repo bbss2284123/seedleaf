@@ -1,0 +1,7 @@
+aiohttp
+eth-account
+eth-utils
+msgpack
+solders
+base58
+PyYAML
